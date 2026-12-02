@@ -66,3 +66,9 @@ npm pack --dry-run
 ```
 
 The package has no build step. OpenCode loads `src/tui.ts` through the `./tui` export.
+
+## Release
+
+The `release` workflow runs on a published GitHub release and can also be started manually. It installs dependencies, runs the checks, verifies that a release tag matches `package.json`, and publishes the package to npm with provenance.
+
+For a release, bump `version`, commit the change, create a GitHub release with a matching tag such as `v0.1.0`, and publish the release. The workflow expects an `NPM_TOKEN` repository secret with permission to publish the package.

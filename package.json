@@ -2,6 +2,23 @@
   "name": "opencode-wide-prompt",
   "version": "0.1.0",
   "description": "Adjust the OpenCode home prompt width and height",
+  "license": "MIT",
+  "author": "juev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juev/opencode-wide-prompt.git"
+  },
+  "bugs": "https://github.com/juev/opencode-wide-prompt/issues",
+  "homepage": "https://github.com/juev/opencode-wide-prompt#readme",
+  "keywords": [
+    "opencode",
+    "opentui",
+    "tui",
+    "plugin"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "exports": {
     "./tui": "./src/tui.ts"
