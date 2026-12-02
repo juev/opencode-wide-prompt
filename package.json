@@ -1,6 +1,6 @@
 {
   "name": "opencode-wide-prompt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adjust the OpenCode home prompt width and height",
   "license": "MIT",
   "author": "juev",
