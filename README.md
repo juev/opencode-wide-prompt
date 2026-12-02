@@ -1,0 +1,64 @@
+# opencode-wide-prompt
+
+TUI plugin for OpenCode V2 that makes the home prompt wider and taller. It does not replace the prompt component and does not change the composer inside a session.
+
+Tested with OpenCode 2.4.3 and OpenTUI 0.9.12.
+
+## Configuration
+
+Add the plugin to `~/.config/opencode/cli.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "plugins": [
+    {
+      "package": "opencode-wide-prompt",
+      "options": {
+        "width": "100%",
+        "minHeight": 8,
+        "maxHeightPercent": 65
+      }
+    }
+  ]
+}
+```
+
+For a local checkout, use its absolute path as `package`:
+
+```json
+{
+  "plugins": [
+    {
+      "package": "/absolute/path/opencode-wide-prompt"
+    }
+  ]
+}
+```
+
+The options are:
+
+- `width`: positive column count or percentage from 0 to 100. Default: `"100%"`.
+- `minHeight`: positive number of terminal rows. Default: `8`.
+- `maxHeightPercent`: percentage of the terminal height, greater than 0 and at most 100. Default: `65`.
+
+`maxHeightPercent` is an upper bound. The plugin also reserves 13 rows for the logo, prompt footer, location, and home footer so the prompt does not overlap them on a short terminal. The effective minimum is reduced to the effective maximum when the terminal is too short.
+
+## Behavior
+
+The plugin runs only on the home route. It finds exactly one textarea inside the OpenCode home prompt container, changes that container's maximum width, and changes the textarea's minimum and maximum height. It reapplies the values after terminal resize and when OpenCode recreates or updates the prompt.
+
+If the expected home structure is missing or ambiguous, the plugin leaves the interface unchanged. Disabling or reloading the plugin restores the values it changed.
+
+OpenCode's built-in renderables are not a stable plugin API. An OpenCode update can change the structure this plugin looks for, so check the home prompt after upgrading OpenCode.
+
+## Development
+
+```sh
+bun install
+bun test
+bun run typecheck
+npm pack --dry-run
+```
+
+The package has no build step. OpenCode loads `src/tui.ts` through the `./tui` export.

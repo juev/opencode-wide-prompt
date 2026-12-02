@@ -1,0 +1,33 @@
+{
+  "name": "opencode-wide-prompt",
+  "version": "0.1.0",
+  "description": "Adjust the OpenCode home prompt width and height",
+  "type": "module",
+  "exports": {
+    "./tui": "./src/tui.ts"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check": "bun test && tsc --noEmit && npm pack --dry-run"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.4.3"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "devDependencies": {
+    "@opentui/core": "^0.9.12",
+    "@opentui/solid": "^0.9.12",
+    "@types/bun": "^1.3.0",
+    "solid-js": "^1.9.17",
+    "typescript": "^5.9.0"
+  }
+}
