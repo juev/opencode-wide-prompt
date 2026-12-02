@@ -69,6 +69,14 @@ The package has no build step. OpenCode loads `src/tui.ts` through the `./tui` e
 
 ## Release
 
-The `release` workflow runs on a published GitHub release and can also be started manually. It installs dependencies, runs the checks, verifies that a release tag matches `package.json`, and publishes the package to npm with provenance.
+The `release` workflow runs on a published GitHub release and can also be started manually. It installs dependencies, runs the checks, verifies that a release tag matches `package.json`, and publishes the package to npm with trusted publishing. npm generates provenance automatically for this public repository and package.
 
-For a release, bump `version`, commit the change, create a GitHub release with a matching tag such as `v0.1.0`, and publish the release. The workflow expects an `NPM_TOKEN` repository secret with permission to publish the package.
+The workflow uses GitHub OIDC instead of an npm token. After the first manual publish, configure a trusted publisher for the package on npmjs.com with these values:
+
+- Organization or user: `juev`
+- Repository: `opencode-wide-prompt`
+- Workflow filename: `release.yml`
+- Environment name: leave empty
+- Allowed actions: allow `npm publish`
+
+Complete the first trusted publish within two days after creating the configuration. For a release, bump `version`, commit the change, create a GitHub release with a matching tag such as `v0.1.0`, and publish the release.
