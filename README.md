@@ -17,7 +17,9 @@ Add the plugin to `~/.config/opencode/cli.json`:
       "options": {
         "width": "100%",
         "minHeight": 8,
-        "maxHeightPercent": 65
+        "maxHeightPercent": 65,
+        "position": "bottom",
+        "hideLogo": true
       }
     }
   ]
@@ -41,14 +43,16 @@ The options are:
 - `width`: positive column count or percentage from 0 to 100. Default: `"100%"`.
 - `minHeight`: positive number of terminal rows. Default: `8`.
 - `maxHeightPercent`: percentage of the terminal height, greater than 0 and at most 100. Default: `65`.
+- `position`: `"center"` keeps the OpenCode position; `"bottom"` pins the prompt above the home footer and centers it inside the home padding. Default: `"center"`.
+- `hideLogo`: hides the home logo while the plugin is active. Default: `false`.
 
-`maxHeightPercent` is an upper bound. The plugin also reserves 13 rows for the logo, prompt footer, location, and home footer so the prompt does not overlap them on a short terminal. The effective minimum is reduced to the effective maximum when the terminal is too short.
+`maxHeightPercent` is an upper bound. The plugin also reserves 13 rows for the logo, prompt footer, location, and home footer so the prompt does not overlap them on a short terminal. In `bottom` mode with a visible logo, the prompt is additionally limited to the space below the logo. The effective minimum is reduced to the effective maximum when the terminal is too short.
 
 ## Behavior
 
-The plugin runs only on the home route. It finds exactly one textarea inside the OpenCode home prompt container, changes that container's maximum width, and changes the textarea's minimum and maximum height. It reapplies the values after terminal resize and when OpenCode recreates or updates the prompt.
+The plugin runs only on the home route. It finds exactly one textarea inside the OpenCode home prompt container, changes that container's maximum width, and changes the textarea's minimum and maximum height. With `position: "bottom"`, it also positions the prompt container at the bottom of the home area. With `hideLogo: true`, it hides the logo container. The plugin reapplies the values after terminal resize and when OpenCode recreates or updates the prompt.
 
-If the expected home structure is missing or ambiguous, the plugin leaves the interface unchanged. Disabling or reloading the plugin restores the values it changed.
+If the expected home structure is missing or ambiguous, the plugin leaves the interface unchanged. Disabling or reloading the plugin restores the values it changed, including prompt position and logo visibility.
 
 OpenCode's built-in renderables are not a stable plugin API. An OpenCode update can change the structure this plugin looks for, so check the home prompt after upgrading OpenCode.
 

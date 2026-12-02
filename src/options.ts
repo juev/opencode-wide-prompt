@@ -2,12 +2,16 @@ export interface Options {
   readonly width: number | `${number}%`
   readonly minHeight: number
   readonly maxHeightPercent: number
+  readonly position: "center" | "bottom"
+  readonly hideLogo: boolean
 }
 
 const defaults: Options = {
   width: "100%",
   minHeight: 8,
   maxHeightPercent: 65,
+  position: "center",
+  hideLogo: false,
 }
 
 export function parseOptions(input: unknown): Options {
@@ -24,6 +28,8 @@ export function parseOptions(input: unknown): Options {
   const width = raw.width ?? defaults.width
   const minHeight = raw.minHeight ?? defaults.minHeight
   const maxHeightPercent = raw.maxHeightPercent ?? defaults.maxHeightPercent
+  const position = raw.position ?? defaults.position
+  const hideLogo = raw.hideLogo ?? defaults.hideLogo
 
   if (!validWidth(width)) throw new TypeError("width must be a positive number or a percentage from 0 to 100")
   if (!Number.isInteger(minHeight) || (minHeight as number) < 1) {
@@ -32,8 +38,12 @@ export function parseOptions(input: unknown): Options {
   if (typeof maxHeightPercent !== "number" || !Number.isFinite(maxHeightPercent) || maxHeightPercent <= 0 || maxHeightPercent > 100) {
     throw new TypeError("maxHeightPercent must be a number greater than 0 and at most 100")
   }
+  if (position !== "center" && position !== "bottom") {
+    throw new TypeError('position must be "center" or "bottom"')
+  }
+  if (typeof hideLogo !== "boolean") throw new TypeError("hideLogo must be a boolean")
 
-  return { width, minHeight: minHeight as number, maxHeightPercent }
+  return { width, minHeight: minHeight as number, maxHeightPercent, position, hideLogo }
 }
 
 function validWidth(value: unknown): value is Options["width"] {

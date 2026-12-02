@@ -3,19 +3,29 @@ import { parseOptions } from "../src/options"
 
 describe("parseOptions", () => {
   test("uses the requested defaults", () => {
-    expect(parseOptions(undefined)).toEqual({ width: "100%", minHeight: 8, maxHeightPercent: 65 })
+    expect(parseOptions(undefined)).toEqual({
+      width: "100%",
+      minHeight: 8,
+      maxHeightPercent: 65,
+      position: "center",
+      hideLogo: false,
+    })
   })
 
   test("accepts valid overrides", () => {
-    expect(parseOptions({ width: 90, minHeight: 4, maxHeightPercent: 50 })).toEqual({
+    expect(parseOptions({ width: 90, minHeight: 4, maxHeightPercent: 50, position: "bottom", hideLogo: true })).toEqual({
       width: 90,
       minHeight: 4,
       maxHeightPercent: 50,
+      position: "bottom",
+      hideLogo: true,
     })
     expect(parseOptions({ width: "72.5%" })).toEqual({
       width: "72.5%",
       minHeight: 8,
       maxHeightPercent: 65,
+      position: "center",
+      hideLogo: false,
     })
   })
 
@@ -28,6 +38,8 @@ describe("parseOptions", () => {
     [{ minHeight: 1.5 }, "minHeight"],
     [{ maxHeightPercent: 0 }, "maxHeightPercent"],
     [{ maxHeightPercent: 101 }, "maxHeightPercent"],
+    [{ position: "top" }, "position"],
+    [{ hideLogo: "yes" }, "hideLogo"],
     [{ unknown: true }, "unknown"],
   ])("rejects invalid options %#", (input, message) => {
     expect(() => parseOptions(input)).toThrow(message)
