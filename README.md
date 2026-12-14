@@ -1,8 +1,8 @@
 # opencode-wide-prompt
 
-TUI plugin for OpenCode V2 that makes the home prompt wider and taller. It does not replace the prompt component and does not change the composer inside a session.
+This OpenCode V2 plugin makes the home prompt wider and taller. It can also show the working directory and branch next to the activity indicator.
 
-Tested with OpenCode 2.4.3 and OpenTUI 0.9.12.
+Tested the session footer with OpenCode 2.5.1.
 
 ## Configuration
 
@@ -19,7 +19,8 @@ Add the plugin to `~/.config/opencode/cli.json`:
         "minHeight": 8,
         "maxHeightPercent": 65,
         "position": "bottom",
-        "hideLogo": true
+        "hideLogo": true,
+        "showSessionDirectory": true
       }
     }
   ]
@@ -45,14 +46,15 @@ The options are:
 - `maxHeightPercent`: percentage of the terminal height, greater than 0 and at most 100. Default: `65`.
 - `position`: `"center"` keeps the OpenCode position; `"bottom"` pins the prompt above the home footer and centers it inside the home padding. Default: `"center"`.
 - `hideLogo`: hides the home logo while the plugin is active. Default: `false`.
+- `showSessionDirectory`: shows the working directory and branch (for example, `~/project:main`) before the activity indicator. If no branch is available, only the path appears. Idle sessions use OpenCode’s usual footer. Default: `false`.
 
 `maxHeightPercent` is an upper bound. The plugin also reserves 13 rows for the logo, prompt footer, location, and home footer so the prompt does not overlap them on a short terminal. In `bottom` mode with a visible logo, the prompt is additionally limited to the space below the logo. The effective minimum is reduced to the effective maximum when the terminal is too short.
 
 ## Behavior
 
-The plugin runs only on the home route. It finds exactly one textarea inside the OpenCode home prompt container, changes that container's maximum width, and changes the textarea's minimum and maximum height. With `position: "bottom"`, it also positions the prompt container at the bottom of the home area. With `hideLogo: true`, it hides the logo container. The plugin reapplies the values after terminal resize and when OpenCode recreates or updates the prompt.
+The layout settings apply only to the home screen. The plugin finds exactly one textarea inside the OpenCode home prompt container, changes that container's maximum width, and changes the textarea's minimum and maximum height. With `position: "bottom"`, it also positions the prompt container at the bottom of the home area. With `hideLogo: true`, it hides the logo container. The plugin reapplies the values after terminal resize and when OpenCode recreates or updates the prompt.
 
-If the expected home structure is missing or ambiguous, the plugin leaves the interface unchanged. Disabling or reloading the plugin restores the values it changed, including prompt position and logo visibility.
+If the expected home structure is missing or ambiguous, the plugin leaves the home screen unchanged. Disabling or reloading the plugin restores the values it changed, including prompt position and logo visibility.
 
 OpenCode's built-in renderables are not a stable plugin API. An OpenCode update can change the structure this plugin looks for, so check the home prompt after upgrading OpenCode.
 
@@ -65,7 +67,7 @@ bun run typecheck
 npm pack --dry-run
 ```
 
-The package has no build step. OpenCode loads `src/tui.ts` through the `./tui` export.
+The package has no build step. OpenCode loads `src/tui.tsx` through the `./tui` export.
 
 ## Release
 

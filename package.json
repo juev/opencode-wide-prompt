@@ -1,7 +1,7 @@
 {
   "name": "opencode-wide-prompt",
-  "version": "0.1.1",
-  "description": "Adjust the OpenCode home prompt width and height",
+  "version": "0.2.0",
+  "description": "Resize the OpenCode home prompt and show the session directory and branch during activity",
   "license": "MIT",
   "author": "juev",
   "repository": {
@@ -21,7 +21,7 @@
   },
   "type": "module",
   "exports": {
-    "./tui": "./src/tui.ts"
+    "./tui": "./src/tui.tsx"
   },
   "files": [
     "src",

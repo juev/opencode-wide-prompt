@@ -4,6 +4,7 @@ export interface Options {
   readonly maxHeightPercent: number
   readonly position: "center" | "bottom"
   readonly hideLogo: boolean
+  readonly showSessionDirectory: boolean
 }
 
 const defaults: Options = {
@@ -12,6 +13,7 @@ const defaults: Options = {
   maxHeightPercent: 65,
   position: "center",
   hideLogo: false,
+  showSessionDirectory: false,
 }
 
 export function parseOptions(input: unknown): Options {
@@ -30,6 +32,7 @@ export function parseOptions(input: unknown): Options {
   const maxHeightPercent = raw.maxHeightPercent ?? defaults.maxHeightPercent
   const position = raw.position ?? defaults.position
   const hideLogo = raw.hideLogo ?? defaults.hideLogo
+  const showSessionDirectory = raw.showSessionDirectory ?? defaults.showSessionDirectory
 
   if (!validWidth(width)) throw new TypeError("width must be a positive number or a percentage from 0 to 100")
   if (!Number.isInteger(minHeight) || (minHeight as number) < 1) {
@@ -42,8 +45,9 @@ export function parseOptions(input: unknown): Options {
     throw new TypeError('position must be "center" or "bottom"')
   }
   if (typeof hideLogo !== "boolean") throw new TypeError("hideLogo must be a boolean")
+  if (typeof showSessionDirectory !== "boolean") throw new TypeError("showSessionDirectory must be a boolean")
 
-  return { width, minHeight: minHeight as number, maxHeightPercent, position, hideLogo }
+  return { width, minHeight: minHeight as number, maxHeightPercent, position, hideLogo, showSessionDirectory }
 }
 
 function validWidth(value: unknown): value is Options["width"] {
