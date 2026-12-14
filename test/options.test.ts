@@ -9,16 +9,19 @@ describe("parseOptions", () => {
       maxHeightPercent: 65,
       position: "center",
       hideLogo: false,
+      showSessionDirectory: false,
     })
   })
 
   test("accepts valid overrides", () => {
-    expect(parseOptions({ width: 90, minHeight: 4, maxHeightPercent: 50, position: "bottom", hideLogo: true })).toEqual({
+    const options = { width: 90, minHeight: 4, maxHeightPercent: 50, position: "bottom", hideLogo: true }
+    expect(parseOptions({ ...options, showSessionDirectory: true })).toEqual({
       width: 90,
       minHeight: 4,
       maxHeightPercent: 50,
       position: "bottom",
       hideLogo: true,
+      showSessionDirectory: true,
     })
     expect(parseOptions({ width: "72.5%" })).toEqual({
       width: "72.5%",
@@ -26,6 +29,7 @@ describe("parseOptions", () => {
       maxHeightPercent: 65,
       position: "center",
       hideLogo: false,
+      showSessionDirectory: false,
     })
   })
 
@@ -40,6 +44,7 @@ describe("parseOptions", () => {
     [{ maxHeightPercent: 101 }, "maxHeightPercent"],
     [{ position: "top" }, "position"],
     [{ hideLogo: "yes" }, "hideLogo"],
+    [{ showSessionDirectory: "false" }, "showSessionDirectory"],
     [{ unknown: true }, "unknown"],
   ])("rejects invalid options %#", (input, message) => {
     expect(() => parseOptions(input)).toThrow(message)
