@@ -42,6 +42,14 @@ export default Plugin.define({
       },
     })
 
+    const unregisterHomeFooter = options.hideHomeFooter
+      ? context.ui.slot({
+          replace: "home.footer",
+          // Match the bottom margin below the session prompt.
+          render: () => <box height={1} />,
+        })
+      : undefined
+
     const unregisterDirectory = options.showSessionDirectory
       ? context.ui.slot({
           prepend: "prompt.footer.status",
@@ -62,6 +70,7 @@ export default Plugin.define({
       context.renderer.off(CliRenderEvents.FRAME, reconcile)
       context.renderer.off(CliRenderEvents.RESIZE, reconcile)
       unregister()
+      unregisterHomeFooter?.()
       unregisterDirectory?.()
       controller.restore()
     }
