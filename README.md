@@ -16,10 +16,11 @@ Add the plugin to `~/.config/opencode/cli.json`:
       "package": "opencode-wide-prompt",
       "options": {
         "width": "100%",
-        "minHeight": 8,
+        "minHeight": 1,
         "maxHeightPercent": 65,
         "position": "bottom",
         "hideLogo": true,
+        "hideHomeFooter": true,
         "showSessionDirectory": true
       }
     }
@@ -46,6 +47,7 @@ The options are:
 - `maxHeightPercent`: percentage of the terminal height, greater than 0 and at most 100. Default: `65`.
 - `position`: `"center"` keeps the OpenCode position; `"bottom"` pins the prompt above the home footer and centers it inside the home padding. Default: `"center"`.
 - `hideLogo`: hides the home logo while the plugin is active. Default: `false`.
+- `hideHomeFooter`: hides the home screen’s MCP status, version, and any plugin content in that row. It keeps one blank row below the prompt to match the session layout. Default: `false`.
 - `showSessionDirectory`: shows the working directory and branch (for example, `~/project:main`) before the activity indicator. If no branch is available, only the path appears. Idle sessions use OpenCode’s usual footer. Default: `false`.
 
 `maxHeightPercent` is an upper bound. The plugin also reserves 13 rows for the logo, prompt footer, location, and home footer so the prompt does not overlap them on a short terminal. In `bottom` mode with a visible logo, the prompt is additionally limited to the space below the logo. The effective minimum is reduced to the effective maximum when the terminal is too short.
